@@ -17,6 +17,7 @@ function md(t){const L=t.split('\n');let h='',i=0,p=[];const fl=()=>{if(p.length
   if(!l.trim()){fl();i++;continue}p.push(l);i++}
  fl();return h}
 // ---- 본문 뼈대 ----
+$('.sian').insertAdjacentHTML('afterbegin','<a class="yt" href="https://youtu.be/UPZIPRm77Q0" target="_blank" rel="noopener">영상 보기</a>');
 $('#body').innerHTML=`
 <section class="sec" id="ask"><div class="in"><h2>무엇이 궁금하세요?</h2><p class="lead">질문을 고르면 네 도사의 세 번 점과 최종답이 나옵니다. 답을 누르면 근거와 확인 방법이 펼쳐집니다.</p>
 <div class="chips" role="group" aria-label="질문 고르기"></div><h3 class="qt" aria-live="polite"></h3><div class="slips"></div></div></section>
@@ -25,6 +26,7 @@ $('#body').innerHTML=`
 <section class="sec alt" id="read"><div class="in"><h2>점괘 원문 읽기</h2><p class="lead">AI가 쓴 글을 고치지 않고 옮겼습니다. 틀린 말이나 확인되지 않은 자료가 들어 있을 수 있습니다.</p><div class="who" role="group" aria-label="도사 고르기"></div><div class="when" role="group" aria-label="점 고르기"></div><article class="paper"></article></div></section>
 <section class="sec" id="prompt"><div class="in"><h2>이렇게 물었습니다</h2><p class="lead">이름과 말투를 적은 한 줄만 다르고, 나머지는 네 AI가 글자까지 같습니다.</p><details open><summary>1회전 지시문</summary><button class="copy" data-k="prompt1">복사</button><pre class="p1"></pre></details><details><summary>도사마다 다른 한 줄</summary><ul class="pers"></ul></details><details><summary>2회전 지시문</summary><button class="copy" data-k="prompt2">복사</button><pre class="p2"></pre></details></div></section>
 <section class="sec alt" id="how"><div class="in"><h2>어떻게 점을 봤나</h2><div class="how"></div></div></section>
+<section class="sec" id="video"><div class="in"><h2>영상으로 보기</h2><p class="lead">네 도사가 점을 보고 서로 저격하는 과정을 4분짜리 영상에 담았습니다.</p><a class="vid" href="https://youtu.be/UPZIPRm77Q0" target="_blank" rel="noopener"><img src="video.jpg" width="1120" height="630" loading="lazy" alt="영상 썸네일: AI 점쟁이 넷 서로 저격"><span>유튜브에서 보기</span></a></div></section>
 <footer><b>재미로 보는 AI 예언</b><p>앞일을 맞히는 글이 아닙니다. 확률은 AI가 스스로 매긴 짐작이고, 투자나 진로 같은 결정에 쓰지 마세요. 채점은 2027년 12월에 합니다.</p></footer>`;
 let q='9';const chips=$('.chips');
 D.q.forEach(([k,s])=>{const b=document.createElement('button');b.textContent=s;b.dataset.k=k;b.onclick=()=>pick(k,true);chips.append(b)});
